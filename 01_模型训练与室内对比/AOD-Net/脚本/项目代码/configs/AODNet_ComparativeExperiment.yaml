@@ -1,0 +1,39 @@
+experiment_name: AODNet_ComparativeExperiment_bs128
+model: AOD-Net
+source_repository: https://github.com/walsvid/AOD-Net-PyTorch
+source_commit: 29e8607e82f3917547ab8f3c00cf6a75264db632
+original_weight_repository: https://github.com/Boyiliee/AOD-Net
+original_weight_commit: 0f1d380955cce6cee44213ebef0bdb486cefff3e
+pretrained: pretrained/AOD_Net_original_caffe_converted.pth
+data:
+  root: /root/autodl-tmp/water - air
+  expected_train: 766
+  expected_val: 166
+  expected_test: 240
+epochs: 500
+batch_size: 128
+patch_size: 256
+num_workers: 4
+seed: 42
+augmentation:
+  hflip: true
+optimizer:
+  type: Adam
+  lr: 0.0001
+  weight_decay: 0.0001
+scheduler:
+  type: constant
+loss:
+  type: MSE
+selection_metric: scene_macro_psnr
+validation_every_epochs: 25
+checkpoint_every_epochs: 1
+log_every_steps: 10
+resume: true
+inference:
+  batch_size: 1
+  tile: 1024
+  overlap: 128
+  amp: true
+  output_dtype: uint8_png
+  device: cuda:0

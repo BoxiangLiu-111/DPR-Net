@@ -1,0 +1,7 @@
+# Install a CUDA-compatible torch/torchvision pair for the actual GPU FIRST.
+# Existing comparison scripts require torch >= 1.11. Do not blindly upgrade them.
+numpy>=1.21
+Pillow>=9.1
+openpyxl>=3.0
+# Optional, only for cumulative GPU board energy. Unsupported hardware -> N/A.
+nvidia-ml-py>=11.0

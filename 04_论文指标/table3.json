@@ -1,0 +1,11 @@
+{
+  "profile": "ablation",
+  "gt_dir": "D:/water - air/test/target",
+  "methods": {
+    "Learnable Gamma": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\03_消融实验\\可学习 Gamma\\results\\test_5scenes\\restored",
+    "NAFNet": "E:/水下对空成像/论文实验/实验复现结果/消融实验的放进论文的结果/000/对比试验论文图的结果/亮度误差分析  作为论文证据/测试结果/NAFNet_newdatasets_net_g_9600/restored",
+    "Direct RGB Mapping": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\03_消融实验\\直接 RGB 映射\\results\\test_5scenes\\restored",
+    "DPR-Net (Ours)": "C:/Users/10263/Desktop/论文正式复现代码/测试输出/DPR-Net"
+  },
+  "output_dir": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\测试输出\\表3"
+}

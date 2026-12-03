@@ -1,0 +1,15 @@
+addict
+future
+lmdb
+lpips
+numpy
+opencv-python
+openpyxl
+Pillow
+pyyaml
+requests
+scikit-image
+scipy
+tb-nightly
+tqdm
+yapf

@@ -1,0 +1,23 @@
+{
+  "Learnable Gamma": {
+    "entry": "03_消融实验\\可学习 Gamma\\run.py",
+    "checkpoint": "03_消融实验\\可学习 Gamma\\checkpoints\\best_fullres.pth",
+    "epoch": 7,
+    "archived_psnr": 29.961679696773263,
+    "source_per_image": "E:\\水下对空成像\\CGPCM_server_evidence\\server_files\\消融实验\\可学习 Gamma\\results\\test_5scenes\\per_image.csv"
+  },
+  "Direct RGB Mapping": {
+    "entry": "03_消融实验\\直接 RGB 映射\\run.py",
+    "checkpoint": "03_消融实验\\直接 RGB 映射\\checkpoints\\best_fullres.pth",
+    "epoch": 4,
+    "archived_psnr": 30.160614798186476,
+    "source_per_image": "E:\\水下对空成像\\CGPCM_server_evidence\\server_files\\消融实验\\直接 RGB 映射\\results\\test_5scenes\\per_image.csv"
+  },
+  "NAFNet": {
+    "checkpoint": "E:/水下对空成像/论文实验/实验复现结果/室内对比/NAFNet/权重/正式最佳/net_g_9600.pth"
+  },
+  "DPR-Net (Ours)": {
+    "checkpoint": "E:/水下对空成像/CGPCM_server_evidence/server_files/CNN光度校正/checkpoints_newdatasets/best_fullres.pth",
+    "epoch": 10
+  }
+}

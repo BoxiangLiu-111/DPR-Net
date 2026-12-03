@@ -1,0 +1,52 @@
+﻿论文正式复现代码
+
+本目录对应 01_Manuscript(6).pdf。按论文实验顺序使用。
+
+01_模型训练与室内对比
+NAFNet、DPR-Net、TurbulentWater、AirNet、AOD-Net 的正式实现。
+NAFNet 训练配置为 options/train/Underwater/NAFNet-new datasets.yml（766/166、T_max=24000）。
+DPR-Net 依次运行 scripts/build_proxy_data.py、scripts/train_global_curve_newdatasets.py、scripts/validate_fullres_newdatasets.py，使用 --config global_curve_newdatasets.yml。
+DPR-Net 本机测试运行 scripts/test_newdatasets.py --config global_curve_test240_local.yml。
+AirNet/AOD-Net 使用 water_air_500e/comparison.py train 或 test，并通过 --config 指定各自 configs 内配置。
+TurbulentWater 使用 train_underwater_500e.py，正式测试使用 water_air_500e/infer_three_240.py。
+训练数据、预训练权重按配置接入。当前包保留正式模型支持文件和被当前入口导入的辅助模块。
+
+02_室外泛化
+在 泛化推理与评估 运行 run_paper_outdoor.py --method NAFNet，然后分别运行 --method Ours、AirNet、AOD-Net、TurbulentWater。
+paper_plan.json 指定当前本机模型源码和权重。Ours 使用先生成的 NAFNet 结果。
+AirNet 自动执行论文使用的输入亮度归一化及输出均值恢复，target=0.310，tile=1024，overlap=128。
+每个模型生成24张恢复图并计算论文六项指标。不要直接运行 run_generalization.py，它是推理组件所需的辅助模块。
+
+03_消融实验
+表3对应四行：Learnable Gamma、NAFNet、Direct RGB Mapping、DPR-Net (Ours)。
+表3分类与权重.json 给出源实验、epoch和已核对逐图记录的位置。
+可学习 Gamma/run.py test 与 直接 RGB 映射/run.py test 使用各自附带的 best_fullres.pth。
+需要重新训练时先运行 run.py prepare，再依次 train、select、test。
+NAFNet和DPR-Net由01对应入口生成。然后运行04的 evaluate_paper.py --config table3.json。
+Gamma和Direct RGB已有最佳权重分别来自epoch7、epoch4。已验证精简实现严格加载权重，并与原实现输出参数及小图uint8像素完全一致。
+训练与验证的源恢复图路径在 config.yml 中配置。Windows测试路径已连接本机现有GT与NAFNet-9600输出。
+
+04_论文指标
+主对比和泛化仅PSNR、SSIM、LPIPS-Alex、CIEDE2000、AMBE-GT、MAE-Y。
+消融仅PSNR、SSIM、CIEDE2000、MAE-Y、WD-Y。
+运行 python evaluate_paper.py --config table1_existing_outputs.json 可以从已有正式恢复图重算表1。
+运行 python evaluate_paper.py --config table3.json 可以在消融输出生成后重算表3。
+逐图计算后按场景等权平均，标准差为各场景均值的样本标准差（ddof=1）。输出MAE-Y、WD-Y保留原始0–1单位；排版表格的×10^-3列须将均值和标准差都乘1000。
+
+05_复杂度测试
+仅参数量与单图推理耗时，使用 config.json 指定的模型和权重。
+python benchmark.py --output 新的结果目录
+默认测NAFNet、Ours。3轮重复、10次预热，解码不计入推理计时。耗时随设备、环境而变。
+
+06_亮度分箱图
+保留论文图3相关的分箱计算和绘图代码。
+
+07_正式测试清单
+test_images_240.csv 固定五场景：S03=55、S14=81、S17=63、S20=19、S21=22。
+数据实际位于D:/water - air/test。程序按正式编号选取240对；该源目录额外存在的S18不参与正式测试。
+
+运行环境与验证范围
+使用有PyTorch/CUDA、NumPy、Pillow、OpenCV、PyYAML、scikit-image、LPIPS、openpyxl的环境，模型代码还需对应模型依赖。
+本机测试路径与现有文件已核验。训练配置保留服务器原始数据路径，迁移环境时需要在配置中填写。
+代码包包含两个消融最佳权重；五个模型的正式权重按本机路径引用，见paper_plan.json和表3分类与权重.json。
+整理过程中完成语法、正式入口导入、240对选取、两消融权重加载及输出一致性检查。本次按用户要求整理代码包，未重训或重新跑全套图像测试。

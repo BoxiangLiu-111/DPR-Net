@@ -1,0 +1,48 @@
+name: NAFNet-underwater-width32-test
+model_type: ImageRestorationModel
+scale: 1
+num_gpu: 1
+manual_seed: 10
+datasets:
+  test:
+    name: UnderwaterTest
+    type: PairedImageDataset
+    dataroot_gt: /root/autodl-tmp/quhunjz/test/target
+    dataroot_lq: /root/autodl-tmp/quhunjz/test/input
+    io_backend:
+      type: disk
+network_g:
+  type: NAFNetLocal
+  width: 32
+  enc_blk_nums:
+  - 1
+  - 1
+  - 1
+  - 28
+  middle_blk_num: 1
+  dec_blk_nums:
+  - 1
+  - 1
+  - 1
+  - 1
+path:
+  pretrain_network_g: /root/autodl-tmp/Nafnet/experiments/NAFNet-underwater-width32-ft-e500-bs16-new/models/net_g_13720.pth
+  strict_load_g: true
+  resume_state: null
+val:
+  save_img: true
+  grids: true
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: false
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: false
+  crop_size: 256
+  max_minibatch: 1
+dist_params:
+  backend: nccl
+  port: 29500

@@ -1,0 +1,12 @@
+numpy>=1.23,<2
+Pillow>=9.1
+scipy>=1.9,<1.14
+scikit-image>=0.19,<0.23
+opencv-python-headless>=4.7,<4.12
+openpyxl>=3.1
+lpips==0.1.4
+piq==0.8.0
+DISTS-pytorch==0.1
+PyYAML>=6,<7
+tensorboard>=2.10,<3
+tqdm>=4.64

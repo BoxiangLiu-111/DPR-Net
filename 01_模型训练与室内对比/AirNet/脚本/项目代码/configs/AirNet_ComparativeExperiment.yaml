@@ -1,0 +1,43 @@
+experiment_name: AirNet_ComparativeExperiment
+model: AirNet
+source_repository: https://github.com/XLearning-SCU/2022-CVPR-AirNet
+source_commit: bedea82f7f7a71f135bcc026fd02ea9f2feaa710
+pretrained: pretrained/Dehaze.pth
+alternate_pretrained: pretrained/All.pth
+model_queue_batch_size: 1  # official Dehaze checkpoint has a 256-entry MoCo queue
+data:
+  root: /root/autodl-tmp/water - air
+  expected_train: 766
+  expected_val: 166
+  expected_test: 240
+epochs: 500
+batch_size: 4
+patch_size: 256
+num_workers: 4
+seed: 42
+augmentation:
+  hflip: true
+  independent_second_crop: true
+optimizer:
+  type: Adam
+  lr: 0.0001
+  weight_decay: 0.0
+scheduler:
+  type: step
+  step_epochs: 125
+  gamma: 0.5
+loss:
+  type: L1_plus_contrastive_CE
+  contrast_weight: 0.1
+selection_metric: scene_macro_psnr
+validation_every_epochs: 25
+checkpoint_every_epochs: 1
+log_every_steps: 10
+resume: true
+inference:
+  batch_size: 1
+  tile: 1024
+  overlap: 128
+  amp: true
+  output_dtype: uint8_png
+  device: cuda:0

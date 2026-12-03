@@ -1,0 +1,26 @@
+{
+  "dataset_root": "E:/Datasets1/真实场景",
+  "work": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\测试输出\\室外泛化",
+  "sources": {
+    "NAFNet": {
+      "root": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\01_模型训练与室内对比\\NAFNet\\脚本\\项目代码",
+      "weight": "E:\\水下对空成像\\论文实验\\实验复现结果\\室内对比\\NAFNet\\权重\\正式最佳\\net_g_9600.pth"
+    },
+    "Ours": {
+      "root": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\01_模型训练与室内对比\\DPR-Net\\脚本\\项目代码",
+      "weight": "E:\\水下对空成像\\CGPCM_server_evidence\\server_files\\CNN光度校正\\checkpoints_newdatasets\\best_fullres.pth"
+    },
+    "AirNet": {
+      "root": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\01_模型训练与室内对比\\AirNet\\脚本\\项目代码",
+      "weight": "E:\\水下对空成像\\论文实验\\实验复现结果\\室内对比\\AirNet\\权重\\正式最佳\\AirNet_ComparativeExperiment_best.pth"
+    },
+    "AOD-Net": {
+      "root": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\01_模型训练与室内对比\\AOD-Net\\脚本\\项目代码",
+      "weight": "E:\\水下对空成像\\论文实验\\实验复现结果\\室内对比\\AOD-Net\\权重\\正式最佳\\AODNet_ComparativeExperiment_bs128_best.pth"
+    },
+    "TurbulentWater": {
+      "root": "C:\\Users\\10263\\Desktop\\论文正式复现代码\\01_模型训练与室内对比\\TurbulentWater\\脚本\\项目代码",
+      "weight": "E:\\水下对空成像\\论文实验\\实验复现结果\\室内对比\\TurbulentWater\\权重\\正式最佳\\best_psnr.pth"
+    }
+  }
+}

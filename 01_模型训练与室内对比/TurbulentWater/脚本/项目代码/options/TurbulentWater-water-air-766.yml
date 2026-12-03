@@ -1,0 +1,67 @@
+name: TurbulentWater_water_air_766_500e
+seed: 42
+num_gpu: 1
+
+datasets:
+  train:
+    input_dir: /root/autodl-tmp/water - air/train/input
+    target_dir: /root/autodl-tmp/water - air/train/target
+    patch_size: 256
+    horizontal_flip: true
+    batch_size: 4
+    num_workers: 4
+    drop_last: false
+  val:
+    input_dir: /root/autodl-tmp/water - air/val/input
+    target_dir: /root/autodl-tmp/water - air/val/target
+    batch_size: 1
+    num_workers: 1
+
+model:
+  pretrained: ./pretrained_weights/models/both_L1VGGAdv_net.pth
+  strict_load: false
+  warp_net: true
+  color_net: true
+  warp_net_downsample: 3
+  color_net_downsample: 3
+  color_net_skip: true
+  freeze_cc_net: false
+  freeze_warp_net: false
+  dim: 32
+  n_res: 8
+  norm: gn
+  denormalize: false
+  weight_X_L1: 1.0
+  weight_Y_L1: 1.0
+  weight_Y_VGG: 1.0
+  weight_Z_L1: 1.0
+  weight_Z_VGG: 0.5
+  weight_Z_Adv: 0.2
+  # both_L1VGGAdv_net.pth already contains the official VGG parameters.
+  vgg_imagenet_pretrained: false
+
+train:
+  epochs: 500
+  expected_batches_per_epoch: 192
+  expected_total_iterations: 96000
+  learning_rate: 0.0002
+  min_learning_rate: 0.000001
+  optimizer_betas: [0.5, 0.999]
+  print_every: 10
+
+validation:
+  every_epochs: 25
+  scene_ranges:
+    S04: ['0155', '0164']
+    S10: ['0395', '0503']
+    S24: ['1186', '1207']
+    S25: ['1208', '1232']
+  tile_size: 1024
+  tile_overlap: 128
+  min_tile_size: 256
+  use_amp: true
+
+save:
+  root: ./experiments/TurbulentWater_water_air_766_500e
+  every_epochs: 25
+  resume_state: null
