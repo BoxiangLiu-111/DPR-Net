@@ -1,0 +1,18 @@
+Reproduction notes
+
+Indoor models
+Each model lives under 01_indoor_experiments/<model>/scripts/project.
+NAFNet uses options/train/Underwater/NAFNet-new datasets.yml for the 766/166 training/validation split and T_max=24000. The DPR-Net experiments use NAFNet predictions from net_g_9600.pth. The README gives the order of the curve training, validation and test scripts.
+AirNet and AOD-Net use water_air_500e/comparison.py with train or test and the matching YAML file in configs/. TurbulentWater uses train_underwater_500e.py for training and water_air_500e/infer_three_240.py for the formal test.
+
+Outdoor generalization
+The experiment covers two scenes of 12 images each. The plan maps NAFNet, Ours, AirNet, AOD-Net and TurbulentWater to model sources and weights. The AirNet protocol normalizes input luminance to a target of 0.310 and restores the output mean, with a tile size of 1024 and overlap of 128. See the README for limitations of the archived driver.
+
+Ablations
+Table 3 compares Learnable Gamma, NAFNet, Direct RGB Mapping and DPR-Net. The two bundled ablation checkpoints correspond to epoch 7 for Learnable Gamma and epoch 4 for Direct RGB Mapping. For a fresh run, use run.py in each ablation directory with prepare, train, select and test in that order. The table3_models_and_weights.json file records the archived checkpoint and per-image output references.
+
+Evaluation and profiling
+Use 04_evaluation to calculate Tables 1 and 3 from saved images. Use 05_complexity_benchmark for parameter counts and single-image inference timing. Runtime depends on hardware and software versions. Figure 3 uses the analysis in 06_luminance_bins. The manifest in 07_test_manifest lists the five indoor test scenes. Scene S18 is excluded from the 240-pair evaluation.
+
+Assets and verification
+The original release notes report syntax and entry-point import checks, verification of the 240 test pairs, and checks that both ablation checkpoints loaded and reproduced the original parameters and uint8 pixels on small images. The packaging checks did not include retraining or a full image evaluation. External data, weights and archived result paths must be configured for each installation.

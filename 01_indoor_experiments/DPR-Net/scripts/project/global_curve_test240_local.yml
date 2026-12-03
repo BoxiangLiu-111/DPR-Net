@@ -1,0 +1,81 @@
+project_root: /root/autodl-tmp/CNN_photometric_correction
+paths:
+  train_nafnet: /root/autodl-tmp/train restored
+  train_gt: /root/autodl-tmp/water - air/train/target
+  val_nafnet: /root/autodl-tmp/val restored
+  val_gt: /root/autodl-tmp/water - air/val/target
+  proxy_root: /root/autodl-tmp/CNN_photometric_correction/data/proxy_newdatasets
+  checkpoint_root: E:/underwater_to_air/CGPCM_server_evidence/server_files/CNN_photometric_correction/checkpoints_newdatasets
+  log_root: /root/autodl-tmp/CNN_photometric_correction/logs_newdatasets
+  result_root: /root/autodl-tmp/CNN_photometric_correction/results_newdatasets
+  six_metric_common: C:/DPR-Net/04_evaluation/paper_metrics.py
+data:
+  expected_train_count: 766
+  expected_val_count: 166
+  train_width: 512
+  train_height: 384
+  val_predict_width: 512
+  val_predict_height: 384
+  val_proxy_width: 960
+  val_proxy_height: 720
+  horizontal_flip: true
+model:
+  channels:
+  - 16
+  - 32
+  - 64
+  - 128
+  curve_nodes: 8
+  max_curve_delta: 0.1
+train:
+  seed: 42
+  batch_size: 8
+  num_workers: 2
+  epochs: 30
+  early_stopping_patience: 7
+  learning_rate: 0.0003
+  minimum_learning_rate: 1.0e-06
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  amp: true
+  top_k: 3
+validation:
+  selection_metric: scene_macro_psnr
+  fullres_top_k: 3
+  save_best_images: true
+  scene_ranges:
+    S04:
+    - '0155'
+    - '0164'
+    S10:
+    - 0395
+    - '0503'
+    S24:
+    - '1186'
+    - '1207'
+    S25:
+    - '1208'
+    - '1232'
+test_10scenes:
+  expected_count: 240
+  manifest: C:/DPR-Net/07_test_manifest/test_images_240.csv
+  input_dir: D:/water - air/test/input
+  gt_dir: D:/water - air/test/target
+  baseline_dir: E:/underwater_to_air/experiments/results/ablation_results/000/comparisons/luminance_analysis/test_results/NAFNet_newdatasets_net_g_9600/restored
+  output_dir: C:/DPR-Net/outputs/DPR-Net
+  scene_ranges:
+    S03:
+    - '0100'
+    - '0154'
+    S14:
+    - 0699
+    - 0779
+    S17:
+    - 0888
+    - 0950
+    S20:
+    - '1097'
+    - '1115'
+    S21:
+    - '1116'
+    - '1137'

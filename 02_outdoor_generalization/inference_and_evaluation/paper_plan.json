@@ -1,0 +1,26 @@
+{
+  "dataset_root": "E:/Datasets1/outdoor_scenes",
+  "work": "C:\\DPR-Net\\outputs\\outdoor",
+  "sources": {
+    "NAFNet": {
+      "root": "C:\\DPR-Net\\01_indoor_experiments\\NAFNet\\scripts\\project",
+      "weight": "E:\\underwater_to_air\\experiments\\results\\indoor\\NAFNet\\weights\\best\\net_g_9600.pth"
+    },
+    "Ours": {
+      "root": "C:\\DPR-Net\\01_indoor_experiments\\DPR-Net\\scripts\\project",
+      "weight": "E:\\underwater_to_air\\CGPCM_server_evidence\\server_files\\CNN_photometric_correction\\checkpoints_newdatasets\\best_fullres.pth"
+    },
+    "AirNet": {
+      "root": "C:\\DPR-Net\\01_indoor_experiments\\AirNet\\scripts\\project",
+      "weight": "E:\\underwater_to_air\\experiments\\results\\indoor\\AirNet\\weights\\best\\AirNet_ComparativeExperiment_best.pth"
+    },
+    "AOD-Net": {
+      "root": "C:\\DPR-Net\\01_indoor_experiments\\AOD-Net\\scripts\\project",
+      "weight": "E:\\underwater_to_air\\experiments\\results\\indoor\\AOD-Net\\weights\\best\\AODNet_ComparativeExperiment_bs128_best.pth"
+    },
+    "TurbulentWater": {
+      "root": "C:\\DPR-Net\\01_indoor_experiments\\TurbulentWater\\scripts\\project",
+      "weight": "E:\\underwater_to_air\\experiments\\results\\indoor\\TurbulentWater\\weights\\best\\best_psnr.pth"
+    }
+  }
+}

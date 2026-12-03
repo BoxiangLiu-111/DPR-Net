@@ -1,0 +1,12 @@
+{
+  "profile": "main",
+  "gt_dir": "D:\\water - air\\test\\target",
+  "methods": {
+    "TurbulentWater": "E:\\underwater_to_air\\experiments\\results\\baselines\\TurbulentWater_reproduction\\TurbulentWater\\TurbulentWater\\results\\TurbulentWater_240\\restored",
+    "AirNet": "E:\\underwater_to_air\\experiments\\results\\baselines\\AirNet_results\\AirNet_results\\AirNet\\results\\restored_images",
+    "AOD-Net": "E:\\underwater_to_air\\experiments\\results\\baselines\\AOD-Net_reproduction\\AOD-Net-bs128\\results\\restored_images",
+    "NAFNet": "E:\\underwater_to_air\\experiments\\results\\ablation_results\\000\\comparisons\\luminance_analysis\\test_results\\NAFNet_newdatasets_net_g_9600\\restored",
+    "DPR-Net (Ours)": "E:\\underwater_to_air\\experiments\\results\\ablation_results\\000\\comparisons\\luminance_analysis\\CNN_photometric_correction\\results_newdatasets\\test\\restored"
+  },
+  "output_dir": "C:\\DPR-Net\\outputs\\table1"
+}

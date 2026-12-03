@@ -1,0 +1,23 @@
+{
+  "Learnable Gamma": {
+    "entry": "03_ablation_studies\\learnable_gamma\\run.py",
+    "checkpoint": "03_ablation_studies\\learnable_gamma\\checkpoints\\best_fullres.pth",
+    "epoch": 7,
+    "archived_psnr": 29.961679696773263,
+    "source_per_image": "E:\\underwater_to_air\\CGPCM_server_evidence\\server_files\\ablations\\learnable_gamma\\results\\test_5scenes\\per_image.csv"
+  },
+  "Direct RGB Mapping": {
+    "entry": "03_ablation_studies\\direct_rgb_mapping\\run.py",
+    "checkpoint": "03_ablation_studies\\direct_rgb_mapping\\checkpoints\\best_fullres.pth",
+    "epoch": 4,
+    "archived_psnr": 30.160614798186476,
+    "source_per_image": "E:\\underwater_to_air\\CGPCM_server_evidence\\server_files\\ablations\\direct_rgb_mapping\\results\\test_5scenes\\per_image.csv"
+  },
+  "NAFNet": {
+    "checkpoint": "E:/underwater_to_air/experiments/results/indoor/NAFNet/weights/best/net_g_9600.pth"
+  },
+  "DPR-Net (Ours)": {
+    "checkpoint": "E:/underwater_to_air/CGPCM_server_evidence/server_files/CNN_photometric_correction/checkpoints_newdatasets/best_fullres.pth",
+    "epoch": 10
+  }
+}

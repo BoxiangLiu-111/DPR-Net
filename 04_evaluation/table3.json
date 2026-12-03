@@ -1,0 +1,11 @@
+{
+  "profile": "ablation",
+  "gt_dir": "D:/water - air/test/target",
+  "methods": {
+    "Learnable Gamma": "C:\\DPR-Net\\03_ablation_studies\\learnable_gamma\\results\\test_5scenes\\restored",
+    "NAFNet": "E:/underwater_to_air/experiments/results/ablation_results/000/comparisons/luminance_analysis/test_results/NAFNet_newdatasets_net_g_9600/restored",
+    "Direct RGB Mapping": "C:\\DPR-Net\\03_ablation_studies\\direct_rgb_mapping\\results\\test_5scenes\\restored",
+    "DPR-Net (Ours)": "C:/DPR-Net/outputs/DPR-Net"
+  },
+  "output_dir": "C:\\DPR-Net\\outputs\\table3"
+}
